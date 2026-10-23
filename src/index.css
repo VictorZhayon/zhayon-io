@@ -48,6 +48,11 @@
     box-sizing: border-box;
   }
 
+  :focus-visible {
+    outline: 1.5px solid hsl(var(--foreground) / 0.5);
+    outline-offset: 2px;
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;

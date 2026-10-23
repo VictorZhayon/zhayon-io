@@ -18,7 +18,7 @@ export function ProjectsSection() {
     repos: 35,
     yearsActive: "5+ Years",
     longestStreak: "12 Days",
-    topLanguages: "Python · TS · JS",
+    topLanguages: "Python · TypeScript · JS",
   });
 
   useEffect(() => {
@@ -27,13 +27,17 @@ export function ProjectsSection() {
         const userRes = await fetch("https://api.github.com/users/VictorZhayon");
         if (userRes.ok) {
           const userData = await userRes.json();
-          setStats((prev) => ({
-            ...prev,
-            repos: userData.public_repos || prev.repos,
-          }));
+          if (userData.public_repos) {
+            setStats((prev) => ({
+              ...prev,
+              repos: userData.public_repos,
+            }));
+          }
         }
 
-        const contribRes = await fetch("https://github-contributions-api.jogruber.de/v4/VictorZhayon");
+        const contribRes = await fetch(
+          "https://github-contributions-api.jogruber.de/v4/VictorZhayon?y=all"
+        );
         if (contribRes.ok) {
           const contribData = await contribRes.json();
           const totalMap = contribData.total || {};
