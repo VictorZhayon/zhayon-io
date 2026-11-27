@@ -6,7 +6,7 @@
 
 - **Full Name**: Victor Zion
 - **Online Handle**: Zhayon / VictorZhayon
-- **Current Titles**: Software Engineer & Technical Writer; Chief Technology Officer at Gem Nexus; Founding Full-Stack Engineer at Ibok AI; Ambassador & AI Engineering Tutor at Innovation Labs (iLabs)
+- **Current Titles**: Software Engineer & Technical Writer; Technical Lead at Ibok AI; Chief Technology Officer at Gem Nexus; AI Engineering Tutor at Innovation Labs (iLabs)
 - **Primary Focus**: AI Engineering, Distributed Backend Systems, Docs-as-Code Ecosystems, Technical Research
 - **Location**: Nigeria (West Africa Time, WAT, UTC+1)
 - **Email**: victorzion1@gmail.com
@@ -19,9 +19,10 @@
 
 ## Current Focus (Now · Updated November 2026)
 
-- **Building**: Scaling Ibok AI full-stack architectures and experimenting with autonomous LLM agent loops, tool-calling harnesses, and LangGraph orchestration.
-- **Writing**: Authoring deep dives on API idempotency, Git commit hygiene, and Docs-as-Code pipelines at Devable and Hackmamba.
-- **Researching**: Patristic Church Fathers literature, distributed consensus systems, and context engineering.
+- **Building**: Directing technical architecture and backend systems at Ibok AI while engineering reliable LLM workflows and autonomous agentic loops.
+- **Writing**: Authoring Docs-as-Code architecture at Hackmamba, alongside driving technical content strategy and developer marketing at Devable.
+- **Researching**: Tracking breakthroughs across frontier AI models and autonomous systems, paired with studies in classical philosophy and intentional living.
+- **Listening**: Immersed in Classical masterworks, emotive Neoclassical compositions, expressive Jazz, and uplifting Contemporary Gospel.
 
 ## Engineering & Writing Philosophy
 
@@ -39,11 +40,11 @@
 ### Technical Writer — Devable (Oct 2026 — Present)
 Authoring in-depth technical documentation, guides, and engineering essays breaking down complex software patterns and modern developer tooling.
 
-### Founding Full-Stack Engineer — Ibok AI (Sept 2026 — Present)
-Leading full-stack engineering initiatives, architecting scalable backend APIs and integrating foundational AI models for intelligent consumer workflows.
+### Technical Lead — Ibok AI (Sept 2026 — Present)
+Leading technical execution and backend architecture, building scalable APIs and integrating foundational AI models for consumer workflows.
 
-### Ambassador & AI Engineering Tutor — Innovation Labs (iLabs) (Sept 2026 — Present)
-Appointed as iLabs Ambassador in October 2026 after serving as AI Engineering Tutor since September 2026. Mentoring engineers in artificial intelligence, LLM orchestration, and modern backend stacks.
+### AI Engineering Tutor — Innovation Labs (iLabs) (Sept 2026 — Present)
+Mentoring engineers in artificial intelligence, LLM orchestration, and modern backend stacks.
 
 ### Chief Technology Officer — Gem Nexus (Dec 2025 — Present)
 Directing technology architecture, technical roadmaps, engineering hiring, and infrastructure deployment across company products.

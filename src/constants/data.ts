@@ -77,22 +77,22 @@ export const nowData = {
     {
       label: "Building",
       focus: "Scaling Ibok AI & Agentic Loops",
-      description: "Architecting backend systems and experimenting with autonomous LLM loops, LangGraph state orchestration, and structured tool calling."
+      description: "Architecting backend systems and exploring autonomous LLM loops, LangGraph state orchestration, and structured tool calling at Ibok AI."
     },
     {
       label: "Writing",
-      focus: "Docs-as-Code & System Reliability",
-      description: "Authoring deep dives on API idempotency, Git commit hygiene, and OpenAPI documentation portals at Devable and Hackmamba."
+      focus: "Docs-as-Code & Developer Marketing",
+      description: "Authoring Docs-as-Code architecture at Hackmamba, alongside driving technical content strategy and developer marketing at Devable."
     },
     {
       label: "Researching",
-      focus: "Patristic Wisdom & Distributed Systems",
-      description: "Engaging ancient Church Fathers literature, distributed consensus mechanisms, and modern context harness engineering."
+      focus: "Frontier AI, Philosophy & Self-Mastery",
+      description: "Tracking breakthroughs across frontier AI models and autonomous systems, paired with studies in classical philosophy and intentional living."
     },
     {
       label: "Listening",
-      focus: "Gospel Harmonies & Neoclassical Piano",
-      description: "Immersed in Bill Evans, Keith Jarrett, and contemporary neoclassical piano (Ólafur Arnalds, Max Richter) alongside daily calisthenics."
+      focus: "Classical, Neoclassical, Jazz & Contemporary Gospel",
+      description: "Immersed in Classical masterworks, emotive Neoclassical compositions, expressive Jazz, and uplifting Contemporary Gospel for contemplative focus."
     }
   ]
 };
@@ -104,22 +104,14 @@ export const experiences: Experience[] = [
     period: "Oct 2026 — Present"
   },
   {
-    title: "Founding Full-Stack Engineer",
+    title: "Technical Lead",
     company: "Ibok AI",
     period: "Sept 2026 — Present"
   },
   {
+    title: "AI Engineering Tutor",
     company: "Innovation Labs (iLabs)",
-    roles: [
-      {
-        title: "Ambassador",
-        period: "Oct 2026 — Present"
-      },
-      {
-        title: "AI Engineering Tutor",
-        period: "Sept 2026 — Present"
-      }
-    ]
+    period: "Sept 2026 — Present"
   },
   {
     title: "Chief Technology Officer",

@@ -15,17 +15,17 @@
 
 Victor Zion (also known as Zhayon) is a Software Engineer and Technical Writer. He builds production-grade backend architectures and AI-driven applications while communicating complex technical systems through clear developer documentation and technical essays.
 
-## Current Focus (Now)
+## Current Focus (Now · Updated November 2026)
 
-- **Building**: Scaling Ibok AI full-stack architectures and experimenting with autonomous LLM agent loops and LangGraph state orchestration.
-- **Writing**: Authoring deep dives on API idempotency, Git commit hygiene, and Docs-as-Code pipelines at Devable and Hackmamba.
-- **Researching**: Patristic Church Fathers literature, distributed consensus systems, and context harness engineering.
+- **Building**: Directing technical architecture and backend execution at Ibok AI while engineering reliable LLM workflows and autonomous agentic loops.
+- **Writing**: Authoring Docs-as-Code architecture at Hackmamba, alongside driving technical content strategy and developer marketing at Devable.
+- **Researching**: Tracking breakthroughs across frontier AI models and autonomous systems, paired with studies in classical philosophy and intentional living.
+- **Listening**: Immersed in Classical masterworks, emotive Neoclassical textures, expressive Jazz, and uplifting Contemporary Gospel.
 
 ## Current Roles & Experience
 
 - **Technical Writer** at Devable (Oct 2026 — Present)
-- **Founding Full-Stack Engineer** at Ibok AI (Sept 2026 — Present)
-- **Ambassador** at Innovation Labs (iLabs) (Oct 2026 — Present)
+- **Technical Lead** at Ibok AI (Sept 2026 — Present)
 - **AI Engineering Tutor** at Innovation Labs (iLabs) (Sept 2026 — Present)
 - **Chief Technology Officer** at Gem Nexus (Dec 2025 — Present)
 - **Technical Writer** at Hackmamba (Oct 2025 — Present)
