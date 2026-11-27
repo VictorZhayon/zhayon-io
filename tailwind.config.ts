@@ -34,9 +34,6 @@ export default {
         },
         hairline: "hsl(var(--hairline))",
       },
-      maxWidth: {
-        content: "42.5rem",
-      },
     },
   },
   plugins: [require("tailwindcss-animate")],

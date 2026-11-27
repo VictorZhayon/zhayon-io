@@ -68,7 +68,7 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-50 backdrop-blur-md bg-background/85 border-b border-border/40 transition-colors duration-200">
-        <div className="max-w-content mx-auto px-6 h-16 flex items-center justify-between relative">
+        <div className="max-w-content mx-auto px-4 sm:px-6 md:px-8 h-16 flex items-center justify-between relative">
           {/* Brand - Smooth scrolls to top */}
           <a
             href="#about"
@@ -112,12 +112,15 @@ export function Navbar() {
           </nav>
 
           {/* Mobile controls */}
-          <div className="flex sm:hidden items-center gap-2">
+          <div className="flex sm:hidden items-center gap-1.5">
             <SoundToggle />
             <ThemeToggle />
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 text-muted-foreground hover:text-foreground"
+              onClick={() => {
+                playTactileTick();
+                setMobileMenuOpen(!mobileMenuOpen);
+              }}
+              className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground active:scale-95 transition-all cursor-pointer"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -127,18 +130,21 @@ export function Navbar() {
 
         {/* Mobile Menu Dropdown */}
         {mobileMenuOpen && (
-          <div className="sm:hidden border-b border-border bg-background px-6 py-4 flex flex-col gap-3">
+          <div className="sm:hidden border-b border-border bg-background px-4 py-3 flex flex-col gap-1 shadow-lg animate-in fade-in slide-in-from-top-2 duration-150">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href;
               return (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`text-sm py-1 transition-colors ${
+                  onClick={() => {
+                    playTactileClick();
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`text-sm min-h-[44px] flex items-center px-3 rounded-lg transition-colors cursor-pointer ${
                     isActive
-                      ? "text-foreground font-medium"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "text-foreground font-medium bg-card/70"
+                      : "text-muted-foreground hover:text-foreground hover:bg-card/30"
                   }`}
                 >
                   {link.label}

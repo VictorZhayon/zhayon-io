@@ -45,8 +45,8 @@ export function ContactSection() {
           I'm always open to discussing new technical leadership opportunities, distributed architectures, AI integrations, or documentation projects.
         </p>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex items-center gap-3 p-3 px-4 min-h-[42px] rounded-xl border border-border bg-card/30">
+        <div className="flex flex-col min-[480px]:flex-row min-[480px]:items-center gap-3">
+          <div className="w-full min-[480px]:w-auto inline-flex items-center justify-between gap-3 p-3 px-4 min-h-[44px] rounded-xl border border-border bg-card/30">
             <span className="font-mono text-xs sm:text-sm text-foreground select-all break-all">
               {personalData.email}
             </span>
@@ -68,7 +68,7 @@ export function ContactSection() {
               e.preventDefault();
               handleOpenLink(personalData.bookingUrl);
             }}
-            className="inline-flex items-center gap-2 p-3 px-4 min-h-[42px] rounded-xl border border-border bg-card/30 hover:bg-card/60 active:scale-[0.98] text-foreground text-xs sm:text-sm font-medium transition-all group cursor-pointer select-none"
+            className="w-full min-[480px]:w-auto inline-flex items-center justify-center gap-2 p-3 px-4 min-h-[44px] rounded-xl border border-border bg-card/30 hover:bg-card/60 active:scale-[0.98] text-foreground text-xs sm:text-sm font-medium transition-all group cursor-pointer select-none"
           >
             <Calendar size={15} className="text-muted-foreground group-hover:text-foreground" />
             <span>Book a 30-min call</span>

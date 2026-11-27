@@ -59,12 +59,12 @@ export function HeroSection() {
     <section id="about" className="pt-10 sm:pt-16 pb-12 border-b border-border">
       {/* Bigger, Circular Profile Photo */}
       <div className="mb-6 sm:mb-8">
-        <div className="relative w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 rounded-full overflow-hidden border-2 border-border/80 shadow-md">
+        <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-52 lg:h-52 xl:w-56 xl:h-56 rounded-full overflow-hidden border-2 border-border/80 shadow-md">
           <img
             src={profileImg}
             alt={personalData.name}
-            width={192}
-            height={192}
+            width={224}
+            height={224}
             fetchPriority="high"
             className="w-full h-full object-cover grayscale-[15%] hover:grayscale-0 transition-all duration-300"
             loading="eager"
@@ -79,27 +79,27 @@ export function HeroSection() {
       </div>
 
       {/* Name & Title */}
-      <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-light tracking-tight text-foreground leading-[1.08] mb-3">
+      <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.25rem] font-light tracking-tight text-foreground leading-[1.06] mb-3">
         {personalData.name}
       </h1>
 
-      <p className="font-mono text-xs sm:text-sm text-muted-foreground uppercase tracking-widest mb-6">
+      <p className="font-mono text-xs sm:text-sm md:text-[15px] text-muted-foreground uppercase tracking-widest mb-6">
         {personalData.subTitle}
       </p>
 
       {/* Narrative Story (Utee style) */}
-      <div className="space-y-4 text-foreground/80 text-[15px] sm:text-base leading-relaxed font-sans mb-8">
+      <div className="space-y-4 text-foreground/80 text-[15px] sm:text-base md:text-[17px] leading-relaxed font-sans mb-8">
         {personalData.bioParagraphs.map((paragraph, idx) => (
           <p key={idx}>{paragraph}</p>
         ))}
       </div>
 
       {/* Quick Action Links - Optimized for Touch Targets & Mobile Feedback */}
-      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-2">
         <a
           href={`mailto:${personalData.email}`}
           onClick={handleSayHello}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg bg-foreground text-background text-xs font-medium hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer select-none"
+          className="w-full min-[480px]:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-foreground text-background text-xs font-medium hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer select-none"
         >
           {copiedEmail ? (
             <>
@@ -122,7 +122,7 @@ export function HeroSection() {
             e.preventDefault();
             handleOpenLink(personalData.bookingUrl);
           }}
-          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[42px] rounded-lg border border-border bg-card/40 hover:bg-card active:scale-[0.98] text-foreground text-xs font-medium transition-all cursor-pointer select-none"
+          className="flex-1 min-[480px]:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-lg border border-border bg-card/40 hover:bg-card active:scale-[0.98] text-foreground text-xs font-medium transition-all cursor-pointer select-none whitespace-nowrap"
         >
           <Calendar size={13} className="text-muted-foreground" />
           <span>Book a Call</span>
@@ -137,7 +137,7 @@ export function HeroSection() {
             e.preventDefault();
             handleOpenLink("https://github.com/VictorZhayon");
           }}
-          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[42px] rounded-lg border border-border bg-card/40 hover:bg-card active:scale-[0.98] text-foreground text-xs font-medium transition-all cursor-pointer select-none"
+          className="flex-1 min-[480px]:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-lg border border-border bg-card/40 hover:bg-card active:scale-[0.98] text-foreground text-xs font-medium transition-all cursor-pointer select-none whitespace-nowrap"
         >
           <span>GitHub</span>
           <ArrowUpRight size={13} className="text-muted-foreground" />
@@ -151,7 +151,7 @@ export function HeroSection() {
             e.preventDefault();
             handleOpenLink("https://www.linkedin.com/in/victor-zion-1b85a440a");
           }}
-          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[42px] rounded-lg border border-border bg-card/40 hover:bg-card active:scale-[0.98] text-foreground text-xs font-medium transition-all cursor-pointer select-none"
+          className="flex-1 min-[480px]:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-lg border border-border bg-card/40 hover:bg-card active:scale-[0.98] text-foreground text-xs font-medium transition-all cursor-pointer select-none whitespace-nowrap"
         >
           <span>LinkedIn</span>
           <ArrowUpRight size={13} className="text-muted-foreground" />

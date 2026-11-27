@@ -75,7 +75,7 @@ export function FooterSection() {
     <footer className="pt-12 pb-8">
       {/* Live GitHub Dispatch Pulse Metric */}
       <div className="mb-6 flex items-center justify-start">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/60 bg-card/30 text-xs font-mono text-muted-foreground select-none flex-wrap">
+        <div className="w-full sm:w-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/60 bg-card/30 text-xs font-mono text-muted-foreground select-none flex-wrap">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
           <GitCommit size={13} className="text-muted-foreground shrink-0" />
           <span className="text-muted-foreground/70 hidden sm:inline">Latest dispatch:</span>
@@ -84,7 +84,7 @@ export function FooterSection() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => playTactileClick()}
-            className="text-foreground hover:underline truncate max-w-[200px] sm:max-w-[340px]"
+            className="text-foreground hover:underline truncate max-w-[170px] min-[380px]:max-w-[220px] sm:max-w-[340px] md:max-w-[460px] lg:max-w-[540px]"
             title={dispatch.message}
           >
             {dispatch.message}
@@ -95,12 +95,12 @@ export function FooterSection() {
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground font-mono">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground font-mono text-center sm:text-left">
         <div>
           <span>© {new Date().getFullYear()} {personalData.name}.</span>
           <span className="ml-2 text-muted-foreground/60">Crafted with intent.</span>
         </div>
-        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4">
           <a
             href={`mailto:${personalData.email}`}
             onClick={() => playTactileClick()}

@@ -13,7 +13,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground antialiased selection:bg-foreground/15 selection:text-foreground">
       <Navbar />
-      <main id="main-content" className="max-w-content mx-auto px-6">
+      <main id="main-content" className="max-w-content mx-auto px-4 sm:px-6 md:px-8">
         <HeroSection />
         <NowSection />
         <ExperienceSection />

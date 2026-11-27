@@ -162,7 +162,7 @@ export function ProjectsSection() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 2, scale: 0.98 }}
                     transition={{ duration: 0.15, ease: "easeOut" }}
-                    className="mb-4 px-3 py-2 rounded-lg border border-border/80 bg-background/90 shadow-sm flex items-center justify-between gap-2 text-xs"
+                    className="mb-4 px-3 py-2 rounded-lg border border-border/80 bg-background/90 shadow-sm flex items-center justify-between gap-2 text-xs pointer-events-none"
                   >
                     <div className="flex items-center gap-2">
                       <Sparkles size={13} className="text-emerald-500 shrink-0" />
@@ -244,7 +244,7 @@ export function ProjectsSection() {
           </div>
 
           {/* 6-metric grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-y-5 gap-x-4 sm:gap-x-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-5 gap-x-4 sm:gap-x-5 lg:gap-x-3">
             <div>
               <div className="font-serif text-2xl sm:text-3xl font-normal text-foreground">
                 {stats.contributions}
@@ -291,7 +291,7 @@ export function ProjectsSection() {
             </div>
 
             <div>
-              <div className="font-serif text-xl sm:text-2xl font-normal text-foreground truncate">
+              <div className="font-serif text-lg sm:text-2xl lg:text-3xl font-normal text-foreground truncate">
                 {stats.topLanguages}
               </div>
               <div className="font-mono text-[10px] sm:text-[11px] text-muted-foreground uppercase tracking-wider mt-0.5">
