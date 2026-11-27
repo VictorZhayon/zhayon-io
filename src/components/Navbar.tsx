@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { ThemeToggle } from "./ThemeToggle";
+import { SoundToggle } from "./SoundToggle";
 import { CommandPalette } from "./CommandPalette";
 import { navLinks, personalData } from "@/constants/data";
 import profileImg from "@/assets/profile.jpg";
 import { Menu, X } from "lucide-react";
+import { playTactileClick, playTactileTick } from "@/lib/sound";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -45,6 +47,7 @@ export function Navbar() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
+        playTactileTick();
         setCommandPaletteOpen((prev) => !prev);
       }
     };
@@ -55,6 +58,7 @@ export function Navbar() {
 
   const handleBrandClick = (e: React.MouseEvent) => {
     e.preventDefault();
+    playTactileClick();
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (window.location.hash) {
       window.history.replaceState(null, "", window.location.pathname);
@@ -101,13 +105,15 @@ export function Navbar() {
               );
             })}
 
-            <div className="pl-2 border-l border-border/60 shrink-0">
+            <div className="pl-2 border-l border-border/60 shrink-0 flex items-center gap-1.5">
+              <SoundToggle />
               <ThemeToggle />
             </div>
           </nav>
 
           {/* Mobile controls */}
-          <div className="flex sm:hidden items-center gap-3">
+          <div className="flex sm:hidden items-center gap-2">
+            <SoundToggle />
             <ThemeToggle />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

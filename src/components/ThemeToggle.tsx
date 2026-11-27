@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
+import { playTactileClick } from "@/lib/sound";
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
@@ -10,6 +11,7 @@ export function ThemeToggle() {
   }, []);
 
   const toggleTheme = () => {
+    playTactileClick();
     const nextTheme = theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
     if (nextTheme === "dark") {

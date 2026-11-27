@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { socialLinks, personalData } from "@/constants/data";
 import { ArrowUpRight, Github, Linkedin, Twitter, BookOpen, Mail, Copy, Check, Calendar } from "lucide-react";
+import { playTactileClick, playTactileTick } from "@/lib/sound";
 
 const iconMap: Record<string, React.ReactNode> = {
   github: <Github size={16} />,
@@ -15,6 +16,7 @@ export function ContactSection() {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
+    playTactileTick();
     try {
       navigator.clipboard.writeText(personalData.email);
       setCopied(true);
@@ -25,6 +27,7 @@ export function ContactSection() {
   };
 
   const handleOpenLink = (url: string) => {
+    playTactileClick();
     try {
       window.open(url, "_blank", "noopener,noreferrer");
     } catch {
@@ -34,7 +37,7 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="py-12 border-b border-border">
-      <h2 className="section-label">06 // On The Internet</h2>
+      <h2 className="section-label">07 // On The Internet</h2>
 
       {/* Narrative Invitation */}
       <div className="mb-8">

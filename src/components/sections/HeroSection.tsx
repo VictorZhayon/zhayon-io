@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { personalData } from "@/constants/data";
 import profileImg from "@/assets/profile.jpg";
 import { Mail, Calendar, ArrowUpRight, Check } from "lucide-react";
+import { playTactileClick, playTactileTick } from "@/lib/sound";
 
 export function HeroSection() {
   const [timeString, setTimeString] = useState<string>("");
@@ -29,6 +30,7 @@ export function HeroSection() {
   }, []);
 
   const handleSayHello = (e: React.MouseEvent) => {
+    playTactileTick();
     try {
       navigator.clipboard.writeText(personalData.email);
       setCopiedEmail(true);
@@ -45,6 +47,7 @@ export function HeroSection() {
   };
 
   const handleOpenLink = (url: string) => {
+    playTactileClick();
     try {
       window.open(url, "_blank", "noopener,noreferrer");
     } catch {

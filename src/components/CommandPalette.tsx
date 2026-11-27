@@ -11,6 +11,7 @@ import {
   FileText,
   X,
 } from "lucide-react";
+import { playTactileClick, playTactileTick } from "@/lib/sound";
 
 interface CommandItem {
   id: string;
@@ -146,12 +147,15 @@ export function CommandPalette({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "ArrowDown") {
         e.preventDefault();
+        playTactileTick();
         setSelectedIndex((prev) => (prev + 1) % Math.max(1, filteredItems.length));
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
+        playTactileTick();
         setSelectedIndex((prev) => (prev - 1 + filteredItems.length) % Math.max(1, filteredItems.length));
       } else if (e.key === "Enter") {
         e.preventDefault();
+        playTactileClick();
         if (filteredItems[selectedIndex]) {
           filteredItems[selectedIndex].perform();
         }

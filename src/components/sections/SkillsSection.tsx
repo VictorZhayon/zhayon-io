@@ -3,7 +3,7 @@ import { skillCategories } from "@/constants/data";
 export function SkillsSection() {
   return (
     <section id="skills" className="py-12 border-b border-border">
-      <h2 className="section-label">05 // Skills & Toolkit</h2>
+      <h2 className="section-label">06 // Skills & Toolkit</h2>
 
       <div className="space-y-6">
         {skillCategories.map((group) => (

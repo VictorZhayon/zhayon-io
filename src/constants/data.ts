@@ -26,6 +26,14 @@ export interface Article {
   url: string;
   date?: string;
   description: string;
+  readTime?: string;
+  tag?: string;
+}
+
+export interface NowItem {
+  label: string;
+  focus: string;
+  description: string;
 }
 
 export interface SocialLink {
@@ -52,6 +60,7 @@ export const personalData = {
 
 export const navLinks = [
   { label: "About", href: "#about" },
+  { label: "Now", href: "#now" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Writing", href: "#writing" },
@@ -59,6 +68,34 @@ export const navLinks = [
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" }
 ];
+
+export const nowData = {
+  lastUpdated: "November 2026",
+  location: "Nigeria · WAT (UTC+1)",
+  status: "Scaling Ibok AI, writing at Devable, and exploring agentic loops",
+  items: [
+    {
+      label: "Building",
+      focus: "Scaling Ibok AI & Agentic Loops",
+      description: "Architecting backend systems and experimenting with autonomous LLM loops, LangGraph state orchestration, and structured tool calling."
+    },
+    {
+      label: "Writing",
+      focus: "Docs-as-Code & System Reliability",
+      description: "Authoring deep dives on API idempotency, Git commit hygiene, and OpenAPI documentation portals at Devable and Hackmamba."
+    },
+    {
+      label: "Researching",
+      focus: "Patristic Wisdom & Distributed Systems",
+      description: "Engaging ancient Church Fathers literature, distributed consensus mechanisms, and modern context harness engineering."
+    },
+    {
+      label: "Listening",
+      focus: "Gospel Harmonies & Neoclassical Piano",
+      description: "Immersed in Bill Evans, Keith Jarrett, and contemporary neoclassical piano (Ólafur Arnalds, Max Richter) alongside daily calisthenics."
+    }
+  ]
+};
 
 export const experiences: Experience[] = [
   {
@@ -172,6 +209,8 @@ export const articles: Article[] = [
     publisher: "Medium",
     url: "https://medium.com/@victorzion1/stop-writing-fix-stuff-a-better-way-to-commit-36a2651aa2db",
     date: "Aug 2026",
+    readTime: "4 min read",
+    tag: "Git Hygiene",
     description: "Why disciplined git commit messages matter, how to write them effectively, and how clean commit hygiene prevents chaos in engineering teams."
   },
   {
@@ -179,6 +218,8 @@ export const articles: Article[] = [
     publisher: "Medium",
     url: "https://medium.com/@victorzion1/ai-engineering-vs-ml-engineering-not-the-same-job-22a1c7e92619",
     date: "Jul 2026",
+    readTime: "5 min read",
+    tag: "AI Engineering",
     description: "Deconstructing the distinct differences in day-to-day workflows, tooling, and expectations between AI application engineers and machine learning researchers."
   },
   {
@@ -186,6 +227,8 @@ export const articles: Article[] = [
     publisher: "Medium",
     url: "https://medium.com/@victorzion1/idempotency-the-backend-concept-that-saves-you-at-3-am-66e01b00e99d",
     date: "Jul 2026",
+    readTime: "6 min read",
+    tag: "Distributed Systems",
     description: "A practical guide to designing idempotent APIs and background workers that safely prevent duplicate transactions, double writes, and midnight outages."
   }
 ];

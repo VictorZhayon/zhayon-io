@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { NowSection } from "@/components/sections/NowSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { WritingSection } from "@/components/sections/WritingSection";
@@ -14,6 +15,7 @@ const Index = () => {
       <Navbar />
       <main id="main-content" className="max-w-content mx-auto px-6">
         <HeroSection />
+        <NowSection />
         <ExperienceSection />
         <ProjectsSection />
         <WritingSection />

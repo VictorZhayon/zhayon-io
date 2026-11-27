@@ -3,7 +3,7 @@ import { experiences } from "@/constants/data";
 export function ExperienceSection() {
   return (
     <section id="experience" className="py-12 border-b border-border">
-      <h2 className="section-label">01 // Experience</h2>
+      <h2 className="section-label">02 // Experience</h2>
 
       <div className="divide-y divide-border/60">
         {experiences.map((exp) => {

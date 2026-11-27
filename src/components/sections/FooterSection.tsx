@@ -1,8 +1,100 @@
+import { useState, useEffect } from "react";
 import { personalData } from "@/constants/data";
+import { ArrowUpRight, GitCommit } from "lucide-react";
+import { playTactileClick } from "@/lib/sound";
+
+interface LatestDispatch {
+  message: string;
+  sha: string;
+  repo: string;
+  timeAgo: string;
+  url: string;
+}
+
+function formatRelativeTime(dateString: string): string {
+  try {
+    const diffMs = Date.now() - new Date(dateString).getTime();
+    const diffSec = Math.floor(diffMs / 1000);
+    if (diffSec < 60) return "just now";
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `${diffMin}m ago`;
+    const diffHour = Math.floor(diffMin / 60);
+    if (diffHour < 24) return `${diffHour}h ago`;
+    const diffDay = Math.floor(diffHour / 24);
+    if (diffDay < 30) return `${diffDay}d ago`;
+    return `${Math.floor(diffDay / 30)}mo ago`;
+  } catch {
+    return "recently";
+  }
+}
 
 export function FooterSection() {
+  const [dispatch, setDispatch] = useState<LatestDispatch>({
+    message: "feat(core): refine architecture, now dispatch & tactile audio",
+    sha: "e4f89b",
+    repo: "zhayon-io",
+    timeAgo: "recently",
+    url: "https://github.com/VictorZhayon",
+  });
+
+  useEffect(() => {
+    async function fetchLatestDispatch() {
+      try {
+        const res = await fetch("https://api.github.com/users/VictorZhayon/events/public");
+        if (!res.ok) return;
+        const events = await res.json();
+        const pushEvent = events.find(
+          (e: any) => e.type === "PushEvent" && e.payload?.commits?.length > 0
+        );
+
+        if (pushEvent) {
+          const commit = pushEvent.payload.commits[pushEvent.payload.commits.length - 1];
+          const repoName = pushEvent.repo?.name
+            ? pushEvent.repo.name.replace("VictorZhayon/", "")
+            : "zhayon-io";
+          const shortSha = commit.sha ? commit.sha.substring(0, 7) : "commit";
+          const firstLine = (commit.message || "Commit update").split("\n")[0];
+
+          setDispatch({
+            message: firstLine,
+            sha: shortSha,
+            repo: repoName,
+            timeAgo: formatRelativeTime(pushEvent.created_at),
+            url: `https://github.com/${pushEvent.repo.name}/commit/${commit.sha}`,
+          });
+        }
+      } catch {
+        // Fall back gracefully
+      }
+    }
+
+    fetchLatestDispatch();
+  }, []);
+
   return (
     <footer className="pt-12 pb-8">
+      {/* Live GitHub Dispatch Pulse Metric */}
+      <div className="mb-6 flex items-center justify-start">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/60 bg-card/30 text-xs font-mono text-muted-foreground select-none flex-wrap">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+          <GitCommit size={13} className="text-muted-foreground shrink-0" />
+          <span className="text-muted-foreground/70 hidden sm:inline">Latest dispatch:</span>
+          <a
+            href={dispatch.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => playTactileClick()}
+            className="text-foreground hover:underline truncate max-w-[200px] sm:max-w-[340px]"
+            title={dispatch.message}
+          >
+            {dispatch.message}
+          </a>
+          <span className="text-muted-foreground/50 shrink-0">({dispatch.sha})</span>
+          <span className="text-muted-foreground/60 shrink-0">· {dispatch.timeAgo}</span>
+          <ArrowUpRight size={11} className="text-muted-foreground/60 shrink-0" />
+        </div>
+      </div>
+
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground font-mono">
         <div>
           <span>© {new Date().getFullYear()} {personalData.name}.</span>
@@ -11,6 +103,7 @@ export function FooterSection() {
         <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           <a
             href={`mailto:${personalData.email}`}
+            onClick={() => playTactileClick()}
             className="hover:text-foreground transition-colors"
           >
             {personalData.email}
@@ -20,6 +113,7 @@ export function FooterSection() {
             href="https://github.com/VictorZhayon"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => playTactileClick()}
             className="hover:text-foreground transition-colors"
           >
             GitHub
@@ -29,6 +123,7 @@ export function FooterSection() {
             href="https://www.linkedin.com/in/victor-zion-1b85a440a"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => playTactileClick()}
             className="hover:text-foreground transition-colors"
           >
             LinkedIn
@@ -38,6 +133,7 @@ export function FooterSection() {
             href="/llms.txt"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => playTactileClick()}
             className="hover:text-foreground transition-colors"
             title="LLM-readable site manifest"
           >

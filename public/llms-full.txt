@@ -17,6 +17,12 @@
 - **Medium**: https://medium.com/@victorzion1
 - **X (Twitter)**: https://www.x.com/zhayon_io
 
+## Current Focus (Now · Updated November 2026)
+
+- **Building**: Scaling Ibok AI full-stack architectures and experimenting with autonomous LLM agent loops, tool-calling harnesses, and LangGraph orchestration.
+- **Writing**: Authoring deep dives on API idempotency, Git commit hygiene, and Docs-as-Code pipelines at Devable and Hackmamba.
+- **Researching**: Patristic Church Fathers literature, distributed consensus systems, and context engineering.
+
 ## Engineering & Writing Philosophy
 
 1. **Systems Built for Reliability & Longevity**
