@@ -112,7 +112,7 @@ export function CommandPalette({
       id: "link-llms",
       category: "Connect",
       label: "View llms.txt (AI Manifest)",
-      description: "zhayon.io/llms.txt",
+      description: "zhayon-io.vercel.app/llms.txt",
       icon: <FileText size={15} className="text-muted-foreground" />,
       perform: () => {
         safeOpen("/llms.txt");

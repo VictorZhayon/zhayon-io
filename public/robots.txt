@@ -14,8 +14,8 @@ User-agent: *
 Allow: /
 
 # XML Sitemap
-Sitemap: https://zhayon.io/sitemap.xml
+Sitemap: https://zhayon-io.vercel.app/sitemap.xml
 
 # LLMs.txt for AI agents and Generative Engine Optimization (GEO)
 # Specification: https://llmstxt.org/
-Sitemap: https://zhayon.io/llms.txt
+Sitemap: https://zhayon-io.vercel.app/llms.txt

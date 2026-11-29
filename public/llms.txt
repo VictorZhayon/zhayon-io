@@ -5,7 +5,7 @@
 - Location: Nigeria
 - Email: victorzion1@gmail.com
 - Booking: https://cal.com/victor-zion/30min
-- Portfolio: https://zhayon.io (https://zhayon-io.vercel.app)
+- Portfolio: https://zhayon-io.vercel.app
 - GitHub: https://github.com/VictorZhayon
 - LinkedIn: https://www.linkedin.com/in/victor-zion-1b85a440a
 - Medium: https://medium.com/@victorzion1
