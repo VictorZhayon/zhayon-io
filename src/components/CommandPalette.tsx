@@ -188,6 +188,7 @@ export function CommandPalette({
             type="text"
             value={query}
             onChange={(e) => {
+              playTactileTick();
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}

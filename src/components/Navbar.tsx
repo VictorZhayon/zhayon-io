@@ -4,8 +4,8 @@ import { SoundToggle } from "./SoundToggle";
 import { CommandPalette } from "./CommandPalette";
 import { navLinks, personalData } from "@/constants/data";
 import profileImg from "@/assets/profile.jpg";
-import { Menu, X } from "lucide-react";
-import { playTactileClick, playTactileTick } from "@/lib/sound";
+import { Menu, X, Search } from "lucide-react";
+import { playTactileClick, playTactileTick, playTactilePop } from "@/lib/sound";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -47,7 +47,7 @@ export function Navbar() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        playTactileTick();
+        playTactilePop();
         setCommandPaletteOpen((prev) => !prev);
       }
     };
@@ -106,13 +106,37 @@ export function Navbar() {
             })}
 
             <div className="pl-2 border-l border-border/60 shrink-0 flex items-center gap-1.5">
+              <button
+                onClick={() => {
+                  playTactilePop();
+                  setCommandPaletteOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-border/60 bg-card/40 hover:bg-card text-muted-foreground hover:text-foreground text-[11px] font-mono transition-colors cursor-pointer select-none"
+                title="Search portfolio or jump to link (⌘K)"
+                aria-label="Open command palette"
+              >
+                <Search size={12} className="text-muted-foreground" />
+                <span className="hidden lg:inline text-[11px]">Search</span>
+                <kbd className="text-[10px] bg-background/80 px-1 py-0.5 rounded border border-border/80 text-muted-foreground">⌘K</kbd>
+              </button>
               <SoundToggle />
               <ThemeToggle />
             </div>
           </nav>
 
           {/* Mobile controls */}
-          <div className="flex sm:hidden items-center gap-1.5">
+          <div className="flex sm:hidden items-center gap-1">
+            <button
+              onClick={() => {
+                playTactilePop();
+                setCommandPaletteOpen(true);
+              }}
+              className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground active:scale-95 transition-all cursor-pointer"
+              aria-label="Search portfolio"
+              title="Search"
+            >
+              <Search size={16} />
+            </button>
             <SoundToggle />
             <ThemeToggle />
             <button
@@ -120,7 +144,7 @@ export function Navbar() {
                 playTactileTick();
                 setMobileMenuOpen(!mobileMenuOpen);
               }}
-              className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground active:scale-95 transition-all cursor-pointer"
+              className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground active:scale-95 transition-all cursor-pointer"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
