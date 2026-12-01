@@ -3,6 +3,7 @@ import { personalData } from "@/constants/data";
 import profileImg from "@/assets/profile.jpg";
 import { Mail, Calendar, ArrowUpRight, Check } from "lucide-react";
 import { playTactileClick, playTactileTick } from "@/lib/sound";
+import { SeasonalProfileFrame } from "@/components/SeasonalProfileFrame";
 
 export function HeroSection() {
   const [timeString, setTimeString] = useState<string>("");
@@ -57,19 +58,21 @@ export function HeroSection() {
 
   return (
     <section id="about" className="pt-10 sm:pt-16 pb-12 border-b border-border">
-      {/* Bigger, Circular Profile Photo */}
+      {/* Bigger, Circular Profile Photo with Seasonal Frame */}
       <div className="mb-6 sm:mb-8">
-        <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-52 lg:h-52 xl:w-56 xl:h-56 rounded-full overflow-hidden border-2 border-border/80 shadow-md">
-          <img
-            src={profileImg}
-            alt={personalData.name}
-            width={224}
-            height={224}
-            fetchPriority="high"
-            className="w-full h-full object-cover grayscale-[15%] hover:grayscale-0 transition-all duration-300"
-            loading="eager"
-          />
-        </div>
+        <SeasonalProfileFrame>
+          <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-52 lg:h-52 xl:w-56 xl:h-56 rounded-full overflow-hidden border-2 border-border/80 shadow-md">
+            <img
+              src={profileImg}
+              alt={personalData.name}
+              width={224}
+              height={224}
+              fetchPriority="high"
+              className="w-full h-full object-cover grayscale-[15%] hover:grayscale-0 transition-all duration-300"
+              loading="eager"
+            />
+          </div>
+        </SeasonalProfileFrame>
       </div>
 
       {/* Live Timezone / Location Status Widget (WAT / Nigeria) */}

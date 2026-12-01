@@ -6,6 +6,7 @@ import { navLinks, personalData } from "@/constants/data";
 import profileImg from "@/assets/profile.jpg";
 import { Menu, X, Search } from "lucide-react";
 import { playTactileClick, playTactileTick, playTactilePop } from "@/lib/sound";
+import { SeasonalHeaderAccent } from "./SeasonalHeaderAccent";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -183,6 +184,9 @@ export function Navbar() {
           className="absolute bottom-0 left-0 h-[1.5px] bg-foreground/60 transition-[width] duration-75"
           style={{ width: `${scrollProgress}%` }}
         />
+
+        {/* Subtle Seasonal Header Accent (Christmas lights / Nigerian ribbon / Liturgical hairline) */}
+        <SeasonalHeaderAccent />
       </header>
 
       {/* Command Palette Modal */}
