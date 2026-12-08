@@ -10,12 +10,14 @@ import {
   Calendar,
   FileText,
   X,
+  Swords,
 } from "lucide-react";
 import { playTactileClick, playTactileTick } from "@/lib/sound";
+import { openChessPuzzleModal } from "@/components/ChessPuzzleModal";
 
 interface CommandItem {
   id: string;
-  category: "Navigation" | "Connect";
+  category: "Navigation" | "Connect" | "Play";
   label: string;
   description?: string;
   icon: React.ReactNode;
@@ -126,6 +128,18 @@ export function CommandPalette({
       icon: <Twitter size={15} className="text-muted-foreground" />,
       perform: () => {
         safeOpen("https://www.x.com/zhayon_io");
+      },
+    },
+    // Play / Easter Egg
+    {
+      id: "play-chess",
+      category: "Play",
+      label: "Play Chess Puzzle (Mate in 1)",
+      description: "Solve a quick tactical mate-in-1 challenge",
+      icon: <Swords size={15} className="text-muted-foreground" />,
+      perform: () => {
+        onClose();
+        openChessPuzzleModal();
       },
     },
   ];

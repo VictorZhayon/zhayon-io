@@ -2,6 +2,7 @@ import { useState } from "react";
 import { socialLinks, personalData } from "@/constants/data";
 import { ArrowUpRight, Github, Linkedin, Twitter, BookOpen, Mail, Copy, Check, Calendar } from "lucide-react";
 import { playTactileClick, playTactileTick } from "@/lib/sound";
+import { Magnetic } from "@/components/MagneticButton";
 
 const iconMap: Record<string, React.ReactNode> = {
   github: <Github size={16} />,
@@ -60,20 +61,22 @@ export function ContactSection() {
             </button>
           </div>
 
-          <a
-            href={personalData.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => {
-              e.preventDefault();
-              handleOpenLink(personalData.bookingUrl);
-            }}
-            className="w-full min-[480px]:w-auto inline-flex items-center justify-center gap-2 p-3 px-4 min-h-[44px] rounded-xl border border-border bg-card/30 hover:bg-card/60 active:scale-[0.98] text-foreground text-xs sm:text-sm font-medium transition-all group cursor-pointer select-none"
-          >
-            <Calendar size={15} className="text-muted-foreground group-hover:text-foreground" />
-            <span>Book a 30-min call</span>
-            <ArrowUpRight size={14} className="text-muted-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </a>
+          <Magnetic className="w-full min-[480px]:w-auto">
+            <a
+              href={personalData.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => {
+                e.preventDefault();
+                handleOpenLink(personalData.bookingUrl);
+              }}
+              className="w-full min-[480px]:w-auto inline-flex items-center justify-center gap-2 p-3 px-4 min-h-[44px] rounded-xl border border-border bg-card/30 hover:bg-card/60 active:scale-[0.98] text-foreground text-xs sm:text-sm font-medium transition-all group cursor-pointer select-none"
+            >
+              <Calendar size={15} className="text-muted-foreground group-hover:text-foreground" />
+              <span>Book a 30-min call</span>
+              <ArrowUpRight size={14} className="text-muted-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+          </Magnetic>
         </div>
       </div>
 

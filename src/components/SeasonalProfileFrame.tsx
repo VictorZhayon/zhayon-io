@@ -1,14 +1,27 @@
-import React from "react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useActiveSeason } from "@/lib/seasons";
+import { playCelebrationChord } from "@/lib/sound";
 
 interface SeasonalProfileFrameProps {
   children: React.ReactNode;
 }
 
+const HAT_SPARKLES = Array.from({ length: 12 }, (_, idx) => {
+  const angle = (Math.PI * 2 * idx) / 12 + (idx % 2 === 0 ? 0.12 : -0.12);
+  const dist = 34 + (idx % 3) * 14;
+  return {
+    id: idx,
+    dx: Math.cos(angle) * dist,
+    dy: Math.sin(angle) * dist - 14,
+    size: idx % 2 === 0 ? 7 : 5,
+  };
+});
+
 /**
  * Wraps the circular profile portrait with bespoke, season-specific SVG craftsmanship.
  * - Christmas: Layered pine wreath with holly berries, gold accents & crimson ribbon bow
- * - Birthday: Editorial party hat perched on top of the circle with subtle sparkles
+ * - Birthday: Clickable editorial party hat that bursts golden sparkles
  * - Lent: Minimalist fine-line crown-of-thorns ring & liturgical cross emblem
  * - Easter: Radiant resurrection dawn halo & slender golden empty cross
  * - Independence: Emerald-white ring accent & subtle waving Nigerian flag lapel pin
@@ -16,6 +29,16 @@ interface SeasonalProfileFrameProps {
  */
 export function SeasonalProfileFrame({ children }: SeasonalProfileFrameProps) {
   const season = useActiveSeason();
+  const [burstKey, setBurstKey] = useState(0);
+  const [hatWiggle, setHatWiggle] = useState(false);
+
+  const handleHatPop = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    playCelebrationChord();
+    setBurstKey((k) => k + 1);
+    setHatWiggle(true);
+    window.setTimeout(() => setHatWiggle(false), 450);
+  };
 
   if (season === "default") {
     return <>{children}</>;
@@ -190,17 +213,23 @@ export function SeasonalProfileFrame({ children }: SeasonalProfileFrameProps) {
         </svg>
       )}
 
-      {/* BIRTHDAY PARTY HAT (Perched cleanly above the upper rim) */}
+      {/* BIRTHDAY PARTY HAT (Clickable — bursts golden sparkles!) */}
       {season === "birthday" && (
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 120 110"
-          className="seasonal-animated pointer-events-none absolute -top-[34%] left-[44%] -translate-x-1/2 w-[54%] h-auto overflow-visible drop-shadow-[0_4px_10px_rgba(0,0,0,0.3)]"
-          style={{
-            transformOrigin: "50% 90%",
-            transform: "translateX(-50%) rotate(12deg)",
-          }}
-        >
+        <>
+          <svg
+            onClick={handleHatPop}
+            role="button"
+            aria-label="Pop birthday hat sparkles"
+            viewBox="0 0 120 110"
+            className="seasonal-animated pointer-events-auto cursor-pointer absolute -top-[34%] left-[44%] -translate-x-1/2 w-[54%] h-auto overflow-visible drop-shadow-[0_4px_10px_rgba(0,0,0,0.3)] hover:brightness-110 transition-all"
+            style={{
+              transformOrigin: "50% 90%",
+              transform: hatWiggle
+                ? "translateX(-50%) rotate(22deg) scale(1.08)"
+                : "translateX(-50%) rotate(12deg)",
+              transition: "transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+            }}
+          >
           <defs>
             <linearGradient id="bdayHatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#2a2245" />
@@ -260,6 +289,37 @@ export function SeasonalProfileFrame({ children }: SeasonalProfileFrameProps) {
             opacity="0.75"
           />
         </svg>
+
+        {/* Golden Sparkle Burst when hat is tapped */}
+        <AnimatePresence>
+          {burstKey > 0 && (
+            <div
+              key={burstKey}
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-[24%] left-[46%] z-20"
+            >
+              {HAT_SPARKLES.map((s) => (
+                <motion.svg
+                  key={s.id}
+                  viewBox="0 0 16 16"
+                  width={s.size}
+                  height={s.size}
+                  initial={{ x: 0, y: 0, opacity: 1, scale: 0.4, rotate: 0 }}
+                  animate={{ x: s.dx, y: s.dy, opacity: 0, scale: 1.15, rotate: 90 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.75, ease: "easeOut" }}
+                  className="absolute text-amber-400"
+                >
+                  <path
+                    d="M 8 1 L 9.5 6.5 L 15 8 L 9.5 9.5 L 8 15 L 6.5 9.5 L 1 8 L 6.5 6.5 Z"
+                    fill="currentColor"
+                  />
+                </motion.svg>
+              ))}
+            </div>
+          )}
+        </AnimatePresence>
+        </>
       )}
 
       {/* LENT — Crown of Thorns hairline ring & minimalist Cross */}

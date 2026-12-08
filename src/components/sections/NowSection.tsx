@@ -1,6 +1,7 @@
 import { nowData } from "@/constants/data";
 import { ArrowUpRight, Hammer, PenTool, BookOpen, Music } from "lucide-react";
 import { playTactileClick } from "@/lib/sound";
+import { SpotlightCard } from "@/components/SpotlightCard";
 
 const iconMap: Record<string, React.ReactNode> = {
   Building: <Hammer size={15} className="text-muted-foreground" />,
@@ -35,10 +36,10 @@ export function NowSection() {
         —a public dispatch on what I am prioritizing, building, and learning at this exact moment in time.
       </p>
 
-      {/* 4 Focused Pillars in 2-column editorial grid */}
+      {/* 4 Focused Pillars in 2-column editorial grid with cursor spotlight */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         {nowData.items.map((item) => (
-          <div
+          <SpotlightCard
             key={item.label}
             className="p-4 sm:p-5 rounded-xl border border-border/50 bg-card/25 hover:bg-card/50 hover:border-border transition-all duration-200"
           >
@@ -58,7 +59,7 @@ export function NowSection() {
             <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed">
               {item.description}
             </p>
-          </div>
+          </SpotlightCard>
         ))}
       </div>
     </section>

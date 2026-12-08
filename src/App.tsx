@@ -4,12 +4,14 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Analytics } from "@vercel/analytics/react";
 import { SeasonalAtmosphere } from "@/components/SeasonalAtmosphere";
+import { ChessPuzzleModal } from "@/components/ChessPuzzleModal";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const App = () => (
   <TooltipProvider>
     <SeasonalAtmosphere />
+    <ChessPuzzleModal />
     <Toaster />
     <Sonner />
     <BrowserRouter>

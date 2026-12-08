@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { featuredProjects } from "@/constants/data";
-import { ArrowUpRight, Github, Sparkles } from "lucide-react";
+import { ArrowUpRight, Github, Sparkles, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { playTactileClick } from "@/lib/sound";
+import { playTactileClick, playTactileTick } from "@/lib/sound";
+import { SpotlightCard } from "@/components/SpotlightCard";
+import { doesSkillMatchProject } from "@/lib/skillMatch";
 
 const projectHighlights: Record<string, { badge: string; note: string }> = {
   techDNA: {
@@ -40,7 +42,12 @@ interface GitHubStats {
   topLanguages: string;
 }
 
-export function ProjectsSection() {
+interface ProjectsSectionProps {
+  selectedSkill?: string | null;
+  onClearSkill?: () => void;
+}
+
+export function ProjectsSection({ selectedSkill = null, onClearSkill }: ProjectsSectionProps) {
   const [hoveredProject, setHoveredProject] = useState<string | null>(null);
   const [stats, setStats] = useState<GitHubStats>({
     contributions: "1,600+",
@@ -106,13 +113,39 @@ export function ProjectsSection() {
   }, []);
 
   return (
-    <section id="projects" className="py-12 border-b border-border">
-      <h2 className="section-label">03 // Selected Projects</h2>
+    <section id="projects" className="py-12 border-b border-border scroll-mt-20">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+        <h2 className="section-label mb-0">03 // Selected Projects</h2>
+
+        <AnimatePresence>
+          {selectedSkill && (
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              onClick={() => {
+                playTactileTick();
+                onClearSkill?.();
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-foreground text-[11px] font-mono hover:bg-emerald-500/20 transition-colors cursor-pointer"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span>Highlighting: {selectedSkill}</span>
+              <X size={12} className="text-muted-foreground" />
+            </motion.button>
+          )}
+        </AnimatePresence>
+      </div>
 
       <div className="space-y-6 sm:space-y-8">
         {featuredProjects.map((project) => {
           const highlight = projectHighlights[project.title];
           const isHovered = hoveredProject === project.title;
+          const isSkillMatch = selectedSkill
+            ? doesSkillMatchProject(selectedSkill, project)
+            : false;
+          const isDimmed = Boolean(selectedSkill && !isSkillMatch);
 
           return (
             <motion.article
@@ -121,8 +154,15 @@ export function ProjectsSection() {
               onMouseLeave={() => setHoveredProject(null)}
               whileHover={{ y: -2 }}
               transition={{ type: "spring", stiffness: 400, damping: 25 }}
-              className="relative group p-4 sm:p-5 rounded-xl border border-border/50 bg-card/20 hover:bg-card/50 hover:border-border transition-colors duration-200"
+              className={`transition-opacity duration-300 ${isDimmed ? "opacity-40 hover:opacity-80" : "opacity-100"}`}
             >
+              <SpotlightCard
+                className={`relative group p-4 sm:p-5 rounded-xl border transition-colors duration-200 ${
+                  isSkillMatch
+                    ? "border-emerald-500/60 bg-card/55 shadow-[0_0_24px_-8px_rgba(16,185,129,0.28)]"
+                    : "border-border/50 bg-card/20 hover:bg-card/50 hover:border-border"
+                }`}
+              >
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
                 <h3 className="text-base sm:text-lg font-medium text-foreground">
                   {project.live ? (
@@ -207,6 +247,7 @@ export function ProjectsSection() {
                   </a>
                 </div>
               )}
+              </SpotlightCard>
             </motion.article>
           );
         })}

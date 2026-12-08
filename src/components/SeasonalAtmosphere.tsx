@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { applySeasonToDocument, useActiveSeason } from "@/lib/seasons";
+import { playTactilePop } from "@/lib/sound";
 
 interface Snowflake {
   x: number;
@@ -7,6 +8,8 @@ interface Snowflake {
   radius: number;
   vy: number;
   vx: number;
+  breezeX: number;
+  breezeY: number;
   swayAmp: number;
   swaySpeed: number;
   phase: number;
@@ -245,7 +248,7 @@ export function SeasonalAtmosphere() {
     });
 
     // =========================================================================
-    // 1. CHRISTMAS SNOWFALL (Snowflakes ONLY for Christmas)
+    // 1. CHRISTMAS SNOWFALL (Snowflakes ONLY for Christmas + Interactive Breeze)
     // =========================================================================
     if (season === "christmas") {
       const makeFlakes = (): Snowflake[] => {
@@ -260,6 +263,8 @@ export function SeasonalAtmosphere() {
             radius,
             vy: 0.35 + depth * 0.85 + rand(-0.08, 0.08),
             vx: rand(-0.12, 0.14),
+            breezeX: 0,
+            breezeY: 0,
             swayAmp: rand(0.18, 0.65),
             swaySpeed: rand(0.008, 0.022),
             phase: Math.random() * Math.PI * 2,
@@ -272,6 +277,23 @@ export function SeasonalAtmosphere() {
       };
 
       let flakes = makeFlakes();
+      const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
+
+      const handlePointerMove = (e: PointerEvent) => {
+        if (pointer.active) {
+          pointer.vx = Math.max(-18, Math.min(18, e.clientX - pointer.x));
+          pointer.vy = Math.max(-18, Math.min(18, e.clientY - pointer.y));
+        }
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      };
+
+      const handlePointerLeave = () => {
+        pointer.active = false;
+        pointer.vx = 0;
+        pointer.vy = 0;
+      };
 
       const handleResize = () => {
         const prevMobile = width < 640;
@@ -281,21 +303,42 @@ export function SeasonalAtmosphere() {
         }
       };
       window.addEventListener("resize", handleResize, { passive: true });
+      window.addEventListener("pointermove", handlePointerMove, { passive: true });
+      window.addEventListener("pointerleave", handlePointerLeave, { passive: true });
 
       const renderSnow = () => {
         tick += 1;
         ctx.clearRect(0, 0, width, height);
 
         const rgb = isDark ? "234, 244, 255" : "112, 136, 160";
+        const breezeRadius = 145;
 
         for (const f of flakes) {
-          f.y += f.vy;
-          f.x += f.vx + Math.sin(tick * f.swaySpeed + f.phase) * f.swayAmp;
-          f.rotation += f.rotSpeed;
+          // Gentle pointer breeze pushing nearby flakes softly aside
+          if (pointer.active) {
+            const dx = f.x - pointer.x;
+            const dy = f.y - pointer.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < breezeRadius * breezeRadius && distSq > 1) {
+              const dist = Math.sqrt(distSq);
+              const influence = (1 - dist / breezeRadius) * 0.28;
+              f.breezeX += (dx / dist) * influence + pointer.vx * influence * 0.14;
+              f.breezeY += (dy / dist) * influence * 0.55 + pointer.vy * influence * 0.08;
+            }
+          }
+
+          f.breezeX *= 0.94;
+          f.breezeY *= 0.94;
+
+          f.y += f.vy + f.breezeY;
+          f.x += f.vx + f.breezeX + Math.sin(tick * f.swaySpeed + f.phase) * f.swayAmp;
+          f.rotation += f.rotSpeed + f.breezeX * 0.015;
 
           if (f.y > height + 10) {
             f.y = -10;
             f.x = Math.random() * width;
+            f.breezeX = 0;
+            f.breezeY = 0;
           }
           if (f.x > width + 10) f.x = -10;
           if (f.x < -10) f.x = width + 10;
@@ -326,6 +369,9 @@ export function SeasonalAtmosphere() {
           }
         }
 
+        pointer.vx *= 0.82;
+        pointer.vy *= 0.82;
+
         animationId = window.requestAnimationFrame(renderSnow);
       };
 
@@ -334,12 +380,14 @@ export function SeasonalAtmosphere() {
       return () => {
         window.cancelAnimationFrame(animationId);
         window.removeEventListener("resize", handleResize);
+        window.removeEventListener("pointermove", handlePointerMove);
+        window.removeEventListener("pointerleave", handlePointerLeave);
         themeObserver.disconnect();
       };
     }
 
     // =========================================================================
-    // 2. NEW YEAR FIREWORKS (Fine-line editorial champagne & silver bursts)
+    // 2. NEW YEAR FIREWORKS (Fine-line champagne bursts + Click-to-Launch)
     // =========================================================================
     if (season === "new-year") {
       const rockets: FireworkRocket[] = [];
@@ -359,26 +407,46 @@ export function SeasonalAtmosphere() {
         "196, 118, 42",  // warm copper
       ];
 
-      const spawnRocket = () => {
+      const spawnRocket = (customX?: number, customTargetY?: number) => {
         const palette = isDark ? darkPalette : lightPalette;
-        // Favor left/right sky margins on desktop so bursts frame content elegantly
         let startX: number;
-        if (width >= 900) {
+        if (typeof customX === "number") {
+          startX = customX;
+        } else if (width >= 900) {
           const leftSide = Math.random() < 0.5;
           startX = leftSide ? rand(width * 0.06, width * 0.24) : rand(width * 0.76, width * 0.94);
         } else {
           startX = rand(width * 0.12, width * 0.88);
         }
 
+        const targetY =
+          typeof customTargetY === "number"
+            ? Math.max(height * 0.08, Math.min(height * 0.75, customTargetY))
+            : rand(height * 0.14, height * 0.44);
+
+        const travelDist = Math.max(120, height + 8 - targetY);
+        const launchSpeed = Math.max(5.5, Math.min(11.5, Math.sqrt(travelDist * 0.095)));
+
         rockets.push({
           x: startX,
           y: height + 8,
-          vx: rand(-0.45, 0.45),
-          vy: -rand(5.4, 7.6),
-          targetY: rand(height * 0.14, height * 0.44),
+          vx: typeof customX === "number" ? rand(-0.15, 0.15) : rand(-0.45, 0.45),
+          vy: -launchSpeed,
+          targetY,
           color: palette[Math.floor(Math.random() * palette.length)],
           trail: [],
         });
+      };
+
+      const handleCanvasClick = (e: MouseEvent) => {
+        const target = e.target as HTMLElement | null;
+        if (target && target.closest("a, button, input, textarea, [role='button'], [data-interactive]")) {
+          return;
+        }
+        if (rockets.length < 6) {
+          playTactilePop();
+          spawnRocket(e.clientX, e.clientY);
+        }
       };
 
       const burstRocket = (r: FireworkRocket) => {
@@ -404,6 +472,7 @@ export function SeasonalAtmosphere() {
 
       const handleResize = () => resize();
       window.addEventListener("resize", handleResize, { passive: true });
+      window.addEventListener("click", handleCanvasClick);
 
       const renderFireworks = () => {
         tick += 1;
@@ -482,6 +551,7 @@ export function SeasonalAtmosphere() {
       return () => {
         window.cancelAnimationFrame(animationId);
         window.removeEventListener("resize", handleResize);
+        window.removeEventListener("click", handleCanvasClick);
         themeObserver.disconnect();
       };
     }

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { NowSection } from "@/components/sections/NowSection";
@@ -10,6 +11,8 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { FooterSection } from "@/components/sections/FooterSection";
 
 const Index = () => {
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+
   return (
     <div className="min-h-screen text-foreground antialiased">
       <Navbar />
@@ -17,10 +20,16 @@ const Index = () => {
         <HeroSection />
         <NowSection />
         <ExperienceSection />
-        <ProjectsSection />
+        <ProjectsSection
+          selectedSkill={selectedSkill}
+          onClearSkill={() => setSelectedSkill(null)}
+        />
         <WritingSection />
         <HobbiesSection />
-        <SkillsSection />
+        <SkillsSection
+          selectedSkill={selectedSkill}
+          onSelectSkill={setSelectedSkill}
+        />
         <ContactSection />
         <FooterSection />
       </main>

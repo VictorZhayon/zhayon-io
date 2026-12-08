@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { personalData } from "@/constants/data";
 import { ArrowUpRight, GitCommit } from "lucide-react";
-import { playTactileClick } from "@/lib/sound";
+import { playTactileClick, playPianoNote } from "@/lib/sound";
 
 interface LatestDispatch {
   message: string;
@@ -142,10 +142,28 @@ export function FooterSection() {
         </div>
       </div>
 
-      {/* Editorial Typographic Watermark (Jerome Style) */}
-      <div className="w-full overflow-hidden border-t border-border/30 mt-10 select-none" aria-hidden="true">
-        <div className="font-serif italic font-light text-[clamp(3.5rem,13vw,7.5rem)] text-foreground/[0.04] dark:text-foreground/[0.06] tracking-tighter leading-none py-6 whitespace-nowrap text-center">
-          {personalData.name}
+      {/* Interactive "Piano Keys" Editorial Typographic Watermark */}
+      <div
+        className="w-full overflow-hidden border-t border-border/30 mt-10 select-none"
+        aria-label={`${personalData.name} interactive typographic piano watermark`}
+      >
+        <div className="font-serif italic font-light text-[clamp(3.5rem,13vw,7.5rem)] tracking-tighter leading-none py-6 whitespace-nowrap text-center flex items-center justify-center">
+          {personalData.name.split("").map((char, idx) =>
+            char === " " ? (
+              <span key={idx} className="inline-block w-[0.26em]" aria-hidden="true">
+                &nbsp;
+              </span>
+            ) : (
+              <span
+                key={idx}
+                onMouseEnter={() => playPianoNote(idx)}
+                onClick={() => playPianoNote(idx)}
+                className="inline-block text-foreground/[0.06] dark:text-foreground/[0.08] hover:text-foreground/40 dark:hover:text-foreground/50 hover:-translate-y-2.5 sm:hover:-translate-y-3.5 hover:drop-shadow-[0_6px_16px_rgba(120,120,120,0.2)] transition-all duration-200 ease-out cursor-pointer px-[0.01em]"
+              >
+                {char}
+              </span>
+            )
+          )}
         </div>
       </div>
     </footer>
