@@ -44,19 +44,15 @@ export function SeasonalProfileFrame({ children }: SeasonalProfileFrameProps) {
     return <>{children}</>;
   }
 
-  // Generate 24 pine needle clusters around the wreath ring for Christmas
-  const wreathClusters = Array.from({ length: 24 }, (_, idx) => idx * 15);
   // Generate 16 thorn sprigs for Lent
   const thornNodes = Array.from({ length: 16 }, (_, idx) => idx * 22.5);
 
   const topClearance =
     season === "birthday"
       ? "mt-6 sm:mt-8"
-      : season === "christmas"
-        ? "mt-3 sm:mt-4 mb-3"
-        : season === "lent" || season === "easter"
-          ? "mt-2"
-          : "";
+      : season === "lent" || season === "easter"
+        ? "mt-2"
+        : "";
 
   return (
     <div className={`relative inline-block ${topClearance}`}>
@@ -88,127 +84,55 @@ export function SeasonalProfileFrame({ children }: SeasonalProfileFrameProps) {
       {/* Circular profile photo itself */}
       {children}
 
-      {/* CHRISTMAS WREATH */}
+      {/* CHRISTMAS — Minimalist evergreen & warm-gold hairline ring + single delicate pine sprig */}
       {season === "christmas" && (
         <svg
           aria-hidden="true"
           viewBox="0 0 240 240"
-          className="pointer-events-none absolute -inset-[11%] w-[122%] h-[122%] overflow-visible drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+          className="pointer-events-none absolute -inset-[5.5%] w-[111%] h-[111%] overflow-visible"
         >
-          {/* Outer & inner evergreen bough fronds */}
-          {wreathClusters.map((angle, i) => {
-            const isAlt = i % 2 === 0;
-            return (
-              <g key={angle} transform={`rotate(${angle} 120 120)`}>
-                {/* Deep pine needle frond */}
-                <path
-                  d="M 116 18 C 120 8, 128 8, 134 15 C 128 21, 121 23, 116 18 Z"
-                  fill={isAlt ? "#14452f" : "#1c5b3e"}
-                  stroke="#0d2e1f"
-                  strokeWidth="0.6"
-                />
-                {/* Lighter spruce highlight needle */}
-                <path
-                  d="M 111 23 C 117 14, 125 14, 131 21 C 124 26, 117 27, 111 23 Z"
-                  fill={isAlt ? "#236b49" : "#2b7c54"}
-                  opacity="0.92"
-                />
-                {/* Delicate pine sprigs fanning outward */}
-                <path
-                  d="M 122 15 L 129 9 M 120 17 L 125 10 M 117 20 L 113 13"
-                  stroke="#368f63"
-                  strokeWidth="1.1"
-                  strokeLinecap="round"
-                  opacity="0.7"
-                />
-              </g>
-            );
-          })}
-
-          {/* Subtle golden filament weaving through the wreath */}
+          {/* Fine evergreen hairline ring */}
           <circle
             cx="120"
             cy="120"
-            r="102"
+            r="110"
             fill="none"
-            stroke="#d8b058"
-            strokeWidth="1"
-            strokeDasharray="6 14"
-            opacity="0.65"
+            stroke="#2a6b4c"
+            strokeWidth="1.25"
+            opacity="0.5"
+          />
+          {/* Quiet champagne-gold outer accent trace */}
+          <circle
+            cx="120"
+            cy="120"
+            r="114.5"
+            fill="none"
+            stroke="#d8b460"
+            strokeWidth="0.7"
+            strokeDasharray="3 10"
+            opacity="0.45"
           />
 
-          {/* Holly berry clusters & warm gold ornaments around the wreath */}
-          {[22, 68, 112, 248, 292, 338].map((angle) => (
-            <g key={`berry-${angle}`} transform={`rotate(${angle} 120 120)`}>
-              <circle cx="118" cy="18" r="2.7" fill="#b8242e" />
-              <circle cx="123" cy="20.5" r="2.5" fill="#9c1b24" />
-              <circle cx="119.5" cy="23" r="2.3" fill="#cf313c" />
-              <circle cx="117.3" cy="17.2" r="0.7" fill="#ffb8be" opacity="0.75" />
-            </g>
-          ))}
-
-          {/* Tiny warm gold fairy pearls on wreath */}
-          {[0, 45, 90, 135, 225, 270, 315].map((angle) => (
-            <g key={`gold-${angle}`} transform={`rotate(${angle} 120 120)`}>
-              <circle cx="120" cy="16" r="2.2" fill="#e5be64" />
-              <circle cx="119.4" cy="15.3" r="0.7" fill="#fff4d6" />
-            </g>
-          ))}
-
-          {/* Refined Crimson Velvet Bow at Bottom Center */}
-          <g transform="translate(120, 222)">
-            {/* Ribbon tails */}
+          {/* Single restrained pine sprig & gold star accent tucked at bottom-right rim */}
+          <g transform="translate(194, 194) rotate(-35)">
+            {/* Delicate evergreen stem & needles */}
             <path
-              d="M -3 3 L -15 24 L -7 21 L -1 7 Z"
-              fill="#941b25"
-              stroke="#6b1018"
-              strokeWidth="0.6"
-            />
-            <path
-              d="M 3 3 L 15 24 L 7 21 L 1 7 Z"
-              fill="#a8202b"
-              stroke="#6b1018"
-              strokeWidth="0.6"
-            />
-            {/* Left & right bow loops */}
-            <path
-              d="M 0 0 C -14 -12, -26 -4, -22 6 C -18 14, -6 9, 0 2 Z"
-              fill="#b82530"
-              stroke="#78131c"
-              strokeWidth="0.7"
-            />
-            <path
-              d="M 0 0 C 14 -12, 26 -4, 22 6 C 18 14, 6 9, 0 2 Z"
-              fill="#c72b37"
-              stroke="#78131c"
-              strokeWidth="0.7"
-            />
-            {/* Inner shadow folds */}
-            <path
-              d="M -4 1 C -11 -4, -17 -1, -15 4"
+              d="M -14 2 Q 0 -3 15 1"
               fill="none"
-              stroke="#7c141d"
-              strokeWidth="1"
-              opacity="0.6"
+              stroke="#245d42"
+              strokeWidth="1.3"
+              strokeLinecap="round"
             />
             <path
-              d="M 4 1 C 11 -4, 17 -1, 15 4"
-              fill="none"
-              stroke="#7c141d"
-              strokeWidth="1"
-              opacity="0.6"
+              d="M -9 0 L -13 -6 M -4 -1 L -7 -7 M 2 -1 L 0 -7 M 8 0 L 7 -6 M -6 1 L -9 6 M 1 0 L -1 6 M 7 1 L 6 6"
+              stroke="#2f7a56"
+              strokeWidth="1.1"
+              strokeLinecap="round"
+              opacity="0.9"
             />
-            {/* Center velvet knot with tiny gold trim */}
-            <rect
-              x="-4.5"
-              y="-4"
-              width="9"
-              height="8.5"
-              rx="3"
-              fill="#9e1c26"
-              stroke="#e5be64"
-              strokeWidth="0.7"
-            />
+            {/* Single tiny gold star pearl + subtle crimson berry */}
+            <circle cx="-1" cy="0" r="2.2" fill="#e2be68" />
+            <circle cx="4.5" cy="1.5" r="1.8" fill="#b4323b" opacity="0.9" />
           </g>
         </svg>
       )}

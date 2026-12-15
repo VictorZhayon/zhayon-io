@@ -48,30 +48,30 @@
      Activated automatically via html[data-season="..."]
      ========================================================================= */
 
-  /* Christmas / Advent (Dec 1 – Dec 31): Winter evergreen & candlelit gold */
+  /* Christmas / Advent (Dec 1 – Dec 31): Minimal winter obsidian & whisper of evergreen/gold */
   html[data-season="christmas"] {
-    --background: 155 16% 97%;
-    --card: 155 12% 93%;
-    --muted: 155 12% 92%;
-    --border: 155 10% 85%;
-    --hairline: 155 10% 83%;
-    --secondary: 158 48% 30%;
-    --season-selection: rgba(28, 92, 68, 0.16);
-    --season-glow: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(22, 95, 68, 0.08), transparent 70%),
-                   radial-gradient(ellipse 50% 35% at 85% 0%, rgba(196, 154, 65, 0.07), transparent 65%);
+    --background: 45 12% 97%;
+    --card: 155 6% 93%;
+    --muted: 155 6% 92%;
+    --border: 155 6% 87%;
+    --hairline: 155 5% 85%;
+    --secondary: 158 34% 32%;
+    --season-selection: rgba(28, 92, 68, 0.14);
+    --season-glow: radial-gradient(ellipse 75% 38% at 50% -12%, rgba(28, 86, 64, 0.05), transparent 70%),
+                   radial-gradient(ellipse 40% 25% at 85% 0%, rgba(196, 158, 72, 0.045), transparent 65%);
   }
 
   html.dark[data-season="christmas"] {
-    --background: 162 24% 4.4%;
-    --card: 162 18% 8.2%;
-    --muted: 162 14% 12.5%;
-    --muted-foreground: 155 8% 63%;
-    --border: 160 15% 16.5%;
-    --hairline: 160 14% 14.5%;
-    --secondary: 42 78% 62%;
-    --season-selection: rgba(212, 175, 85, 0.22);
-    --season-glow: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(24, 110, 78, 0.14), transparent 70%),
-                   radial-gradient(ellipse 45% 30% at 85% 0%, rgba(218, 175, 78, 0.08), transparent 65%);
+    --background: 168 10% 4.2%;
+    --card: 168 8% 8%;
+    --muted: 168 7% 12.5%;
+    --muted-foreground: 160 5% 62%;
+    --border: 164 8% 16%;
+    --hairline: 164 7% 14%;
+    --secondary: 42 68% 62%;
+    --season-selection: rgba(212, 175, 85, 0.18);
+    --season-glow: radial-gradient(ellipse 75% 38% at 50% -12%, rgba(28, 92, 68, 0.08), transparent 70%),
+                   radial-gradient(ellipse 40% 25% at 85% 0%, rgba(218, 178, 84, 0.045), transparent 65%);
   }
 
   /* New Year (Jan 1 – Jan 5): Midnight ink & champagne gold */
@@ -294,17 +294,6 @@
     .max-w-content {
       max-width: 58rem;
     }
-  }
-}
-
-@keyframes bulbTwinkle {
-  0%, 100% {
-    opacity: 0.95;
-    filter: brightness(1.1);
-  }
-  50% {
-    opacity: 0.42;
-    filter: brightness(0.75);
   }
 }
 

@@ -188,38 +188,6 @@ export function playPianoNote(index: number): void {
 }
 
 /**
- * Crisp glass chime when toggling a Christmas bulb
- */
-export function playBulbChime(pitchIndex: number = 0): void {
-  if (!isSoundEnabled()) return;
-  const ctx = getAudioContext();
-  if (!ctx) return;
-
-  try {
-    const notes = [880, 987.77, 1046.5, 1174.66, 1318.51];
-    const freq = notes[Math.abs(pitchIndex) % notes.length];
-    const now = ctx.currentTime;
-
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freq, now);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.032, now + 0.008);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start(now);
-    osc.stop(now + 0.26);
-  } catch {
-    // Ignore
-  }
-}
-
-/**
  * Warm ascending arpeggio when solving a chess puzzle or celebrating
  */
 export function playCelebrationChord(): void {

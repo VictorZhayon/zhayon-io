@@ -252,25 +252,25 @@ export function SeasonalAtmosphere() {
     // =========================================================================
     if (season === "christmas") {
       const makeFlakes = (): Snowflake[] => {
-        const count = width < 640 ? 40 : 72;
+        const count = width < 640 ? 24 : 42;
         return Array.from({ length: count }, () => {
-          const radius = rand(1.1, 3.8);
-          const crystalline = radius > 2.85 && Math.random() > 0.4;
-          const depth = (radius - 1.1) / 2.7;
+          const radius = rand(1.0, 3.0);
+          const crystalline = radius > 2.55 && Math.random() > 0.65;
+          const depth = (radius - 1.0) / 2.0;
           return {
             x: Math.random() * width,
             y: Math.random() * height,
             radius,
-            vy: 0.35 + depth * 0.85 + rand(-0.08, 0.08),
-            vx: rand(-0.12, 0.14),
+            vy: 0.28 + depth * 0.62 + rand(-0.05, 0.05),
+            vx: rand(-0.08, 0.1),
             breezeX: 0,
             breezeY: 0,
-            swayAmp: rand(0.18, 0.65),
-            swaySpeed: rand(0.008, 0.022),
+            swayAmp: rand(0.14, 0.45),
+            swaySpeed: rand(0.007, 0.018),
             phase: Math.random() * Math.PI * 2,
-            alpha: rand(0.32, 0.72),
+            alpha: rand(0.24, 0.58),
             rotation: Math.random() * Math.PI * 2,
-            rotSpeed: rand(-0.012, 0.012),
+            rotSpeed: rand(-0.009, 0.009),
             crystalline,
           };
         });
@@ -625,35 +625,13 @@ export function SeasonalAtmosphere() {
 
   return (
     <>
-      {/* Christmas: Faint snowflakes drifting across the window + subtle warm corner light glows */}
+      {/* Christmas: Calm, quiet snowfall drifting across the window */}
       {season === "christmas" && (
-        <>
-          <canvas
-            ref={canvasRef}
-            aria-hidden="true"
-            className="fixed inset-0 pointer-events-none z-30"
-          />
-          {/* Soft warm holiday fairy-light ambient glows in far corners */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-          >
-            <div
-              className="seasonal-animated absolute top-16 left-4 w-32 h-32 rounded-full blur-3xl opacity-25 dark:opacity-20"
-              style={{
-                background: "radial-gradient(circle, #f6c453, transparent 70%)",
-                animation: "bulbTwinkle 5s ease-in-out infinite",
-              }}
-            />
-            <div
-              className="seasonal-animated absolute top-24 right-6 w-36 h-36 rounded-full blur-3xl opacity-20 dark:opacity-15"
-              style={{
-                background: "radial-gradient(circle, #e04850, transparent 70%)",
-                animation: "bulbTwinkle 6.2s ease-in-out 1.5s infinite",
-              }}
-            />
-          </div>
-        </>
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="fixed inset-0 pointer-events-none z-30"
+        />
       )}
 
       {/* New Year: Fine-line champagne fireworks framing the sky */}
