@@ -120,7 +120,7 @@ export function FooterSection() {
           </a>
           <span>·</span>
           <a
-            href="https://www.linkedin.com/in/victor-zion-1b85a440a"
+            href="https://www.linkedin.com/in/victor-zion-swe"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => playTactileClick()}

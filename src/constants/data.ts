@@ -319,8 +319,8 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: "LinkedIn",
-    handle: "linkedin.com/in/victor-zion",
-    href: "https://www.linkedin.com/in/victor-zion-1b85a440a",
+    handle: "linkedin.com/in/victor-zion-swe",
+    href: "https://www.linkedin.com/in/victor-zion-swe",
     icon: "linkedin"
   },
   {

@@ -205,12 +205,12 @@ export function HeroSection() {
         </a>
 
         <a
-          href="https://www.linkedin.com/in/victor-zion-1b85a440a"
+          href="https://www.linkedin.com/in/victor-zion-swe"
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => {
             e.preventDefault();
-            handleOpenLink("https://www.linkedin.com/in/victor-zion-1b85a440a");
+            handleOpenLink("https://www.linkedin.com/in/victor-zion-swe");
           }}
           className="flex-1 min-[480px]:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-lg border border-border bg-card/40 hover:bg-card active:scale-[0.98] text-foreground text-xs font-medium transition-all cursor-pointer select-none whitespace-nowrap"
         >

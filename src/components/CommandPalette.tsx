@@ -94,10 +94,10 @@ export function CommandPalette({
       id: "link-linkedin",
       category: "Connect",
       label: "LinkedIn Profile",
-      description: "linkedin.com/in/victor-zion",
+      description: "linkedin.com/in/victor-zion-swe",
       icon: <Linkedin size={15} className="text-muted-foreground" />,
       perform: () => {
-        safeOpen("https://www.linkedin.com/in/victor-zion-1b85a440a");
+        safeOpen("https://www.linkedin.com/in/victor-zion-swe");
       },
     },
     {
