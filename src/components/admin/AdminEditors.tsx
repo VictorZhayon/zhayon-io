@@ -579,7 +579,7 @@ export function ProjectsEditor({
     <div>
       <SectionHeader
         title="Projects"
-        description="Edit featured projects, descriptions, tech stacks, and live or GitHub links."
+        description="Edit featured projects, descriptions, tech stacks, links, and Curated Peek hover highlights."
         count={items.length}
         addLabel="Add Project"
         onAdd={() =>
@@ -591,6 +591,7 @@ export function ProjectsEditor({
               tech: [],
               live: "",
               github: "",
+              highlight: { badge: "", note: "" },
             },
             ...items,
           ])
@@ -666,6 +667,56 @@ export function ProjectsEditor({
                   onChange(items.map((p, i) => (i === idx ? { ...p, tech: nextTech } : p)))
                 }
               />
+
+              <div className="pt-3 border-t border-border/50 space-y-2.5">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  Curated Peek Highlight (hover card)
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <TextField
+                    label="Badge"
+                    value={proj.highlight?.badge || ""}
+                    placeholder="e.g., SSE Token Streaming"
+                    hint="Optional"
+                    onChange={(v) =>
+                      onChange(
+                        items.map((p, i) =>
+                          i === idx
+                            ? {
+                                ...p,
+                                highlight: {
+                                  badge: v,
+                                  note: p.highlight?.note || "",
+                                },
+                              }
+                            : p
+                        )
+                      )
+                    }
+                  />
+                  <TextField
+                    label="Architecture Note"
+                    value={proj.highlight?.note || ""}
+                    placeholder="Short technical takeaway shown on hover"
+                    hint="Optional"
+                    onChange={(v) =>
+                      onChange(
+                        items.map((p, i) =>
+                          i === idx
+                            ? {
+                                ...p,
+                                highlight: {
+                                  badge: p.highlight?.badge || "",
+                                  note: v,
+                                },
+                              }
+                            : p
+                        )
+                      )
+                    }
+                  />
+                </div>
+              </div>
             </div>
           </div>
         ))}

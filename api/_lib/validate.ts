@@ -110,6 +110,18 @@ export function validatePortfolioContent(data: unknown): { valid: true } | { val
     ) {
       return { valid: false, error: `featuredProjects[${i}] has invalid fields.` };
     }
+    if (proj.highlight !== undefined) {
+      if (
+        !isPlainObject(proj.highlight) ||
+        !isString(proj.highlight.badge) ||
+        !isString(proj.highlight.note)
+      ) {
+        return {
+          valid: false,
+          error: `featuredProjects[${i}].highlight requires string badge and note.`,
+        };
+      }
+    }
   }
 
   // articles

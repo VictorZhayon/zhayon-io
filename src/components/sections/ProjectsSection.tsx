@@ -6,33 +6,6 @@ import { playTactileClick, playTactileTick } from "@/lib/sound";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { doesSkillMatchProject } from "@/lib/skillMatch";
 
-const projectHighlights: Record<string, { badge: string; note: string }> = {
-  techDNA: {
-    badge: "Psychometric Fit Engine",
-    note: "10-Q literacy + 40-Q personality aptitude scoring matrix",
-  },
-  Volta: {
-    badge: "SSE Token Streaming",
-    note: "FastAPI real-time streaming verse with SQLite state concurrency",
-  },
-  Fathers: {
-    badge: "Patristic Archive",
-    note: "Ancient Church Fathers wisdom curation with ambient typography",
-  },
-  "Redocly Developer Documentation": {
-    badge: "Docs-as-Code",
-    note: "Three-panel interactive API portal generated from OpenAPI/Swagger",
-  },
-  "Anthropic Messages API Docs": {
-    badge: "Claude Integration",
-    note: "Production-grade Claude API walkthrough with interactive tutorials",
-  },
-  "Sage AI Assistant": {
-    badge: "RAG & Vector Retrieval",
-    note: "Semantic manuscript Q&A powered by Google Gemini and FAISS",
-  },
-};
-
 interface GitHubStats {
   contributions: string;
   contributionsYear: string;
@@ -140,7 +113,11 @@ export function ProjectsSection({ selectedSkill = null, onClearSkill }: Projects
 
       <div className="space-y-6 sm:space-y-8">
         {featuredProjects.map((project) => {
-          const highlight = projectHighlights[project.title];
+          const highlight =
+            project.highlight &&
+            (project.highlight.badge.trim() || project.highlight.note.trim())
+              ? project.highlight
+              : null;
           const isHovered = hoveredProject === project.title;
           const isSkillMatch = selectedSkill
             ? doesSkillMatchProject(selectedSkill, project)
@@ -206,12 +183,17 @@ export function ProjectsSection({ selectedSkill = null, onClearSkill }: Projects
                   >
                     <div className="flex items-center gap-2">
                       <Sparkles size={13} className="text-emerald-500 shrink-0" />
-                      <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-wide">
-                        {highlight.badge}:
-                      </span>
-                      <span className="text-foreground/90 font-sans text-xs">
-                        {highlight.note}
-                      </span>
+                      {highlight.badge.trim() && (
+                        <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-wide">
+                          {highlight.badge}
+                          {highlight.note.trim() ? ":" : ""}
+                        </span>
+                      )}
+                      {highlight.note.trim() && (
+                        <span className="text-foreground/90 font-sans text-xs">
+                          {highlight.note}
+                        </span>
+                      )}
                     </div>
                     <span className="hidden sm:inline-block font-mono text-[10px] text-muted-foreground/70 shrink-0">
                       Curated Peek

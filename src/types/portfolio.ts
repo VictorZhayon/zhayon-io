@@ -1,3 +1,8 @@
+export interface ProjectHighlight {
+  badge: string;
+  note: string;
+}
+
 export interface Project {
   title: string;
   description: string;
@@ -5,6 +10,7 @@ export interface Project {
   github?: string;
   live?: string;
   category?: string;
+  highlight?: ProjectHighlight;
 }
 
 export interface ExperienceRole {

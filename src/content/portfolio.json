@@ -102,7 +102,11 @@
         "Paystack"
       ],
       "github": "https://github.com/VictorZhayon/tech_dna-pathfinder",
-      "live": "https://www.techdna.app"
+      "live": "https://www.techdna.app",
+      "highlight": {
+        "badge": "Psychometric Fit Engine",
+        "note": "10-Q literacy + 40-Q personality aptitude scoring matrix"
+      }
     },
     {
       "title": "Volta",
@@ -117,7 +121,11 @@
         "SQLite"
       ],
       "github": "https://github.com/VictorZhayon/peom_ai_agent",
-      "live": "https://volta-dun.vercel.app"
+      "live": "https://volta-dun.vercel.app",
+      "highlight": {
+        "badge": "SSE Token Streaming",
+        "note": "FastAPI real-time streaming verse with SQLite state concurrency"
+      }
     },
     {
       "title": "Fathers",
@@ -130,7 +138,11 @@
         "Cormorant Garamond",
         "Web Share API"
       ],
-      "live": "https://early-fathers.ai.studio/"
+      "live": "https://early-fathers.ai.studio/",
+      "highlight": {
+        "badge": "Patristic Archive",
+        "note": "Ancient Church Fathers wisdom curation with ambient typography"
+      }
     },
     {
       "title": "Redocly Developer Documentation",
@@ -143,7 +155,11 @@
         "JSON"
       ],
       "github": "https://github.com/VictorZhayon/migration-docs",
-      "live": "https://demo-3d453564.mintlify.app/"
+      "live": "https://demo-3d453564.mintlify.app/",
+      "highlight": {
+        "badge": "Docs-as-Code",
+        "note": "Three-panel interactive API portal generated from OpenAPI/Swagger"
+      }
     },
     {
       "title": "Anthropic Messages API Docs",
@@ -156,7 +172,11 @@
         "Claude API"
       ],
       "github": "https://github.com/VictorZhayon/victor-creator-growth",
-      "live": "https://creatorsgrowth.mintlify.app/home"
+      "live": "https://creatorsgrowth.mintlify.app/home",
+      "highlight": {
+        "badge": "Claude Integration",
+        "note": "Production-grade Claude API walkthrough with interactive tutorials"
+      }
     },
     {
       "title": "Sage AI Assistant",
@@ -169,7 +189,11 @@
         "FAISS"
       ],
       "github": "https://github.com/VictorZhayon/Sage",
-      "live": "https://sage-ai-docs.streamlit.app/"
+      "live": "https://sage-ai-docs.streamlit.app/",
+      "highlight": {
+        "badge": "RAG & Vector Retrieval",
+        "note": "Semantic manuscript Q&A powered by Google Gemini and FAISS"
+      }
     }
   ],
   "articles": [
