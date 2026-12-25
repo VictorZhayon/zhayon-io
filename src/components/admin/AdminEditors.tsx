@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import type {
   Article,
@@ -23,6 +24,70 @@ import { playTactileClick, playTactileTick } from "@/lib/sound";
 
 const SOCIAL_ICONS = ["github", "linkedin", "calendar", "medium", "x", "email"];
 const NOW_LABELS = ["Building", "Writing", "Researching", "Listening"];
+const EMPLOYMENT_TYPES = [
+  "Full-time",
+  "Part-time",
+  "Contract",
+  "Freelance",
+  "Internship",
+  "Advisory",
+  "Volunteer",
+];
+
+function EmploymentTypeField({
+  value,
+  onChange,
+  label = "Role Type",
+}: {
+  value: string;
+  onChange: (next: string) => void;
+  label?: string;
+}) {
+  const isPreset = value === "" || EMPLOYMENT_TYPES.includes(value);
+  const [customMode, setCustomMode] = useState(!isPreset);
+  const showCustomInput = customMode || !isPreset;
+  const selectValue = showCustomInput ? "__custom__" : value;
+
+  return (
+    <div>
+      <FieldLabel label={label} hint="Optional" />
+      <div className="flex flex-col gap-2">
+        <select
+          value={selectValue}
+          onChange={(e) => {
+            const val = e.target.value;
+            if (val === "__custom__") {
+              setCustomMode(true);
+              if (isPreset) onChange("");
+            } else {
+              setCustomMode(false);
+              onChange(val);
+            }
+          }}
+          className={inputBaseClass}
+        >
+          <option value="">Unspecified</option>
+          {EMPLOYMENT_TYPES.map((opt) => (
+            <option key={opt} value={opt}>
+              {opt}
+            </option>
+          ))}
+          <option value="__custom__">Custom...</option>
+        </select>
+
+        {showCustomInput && (
+          <input
+            type="text"
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder="e.g., Fractional, Retainer..."
+            className={inputBaseClass}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
 
 /* ==========================================================================
    1. Profile & Bio
@@ -281,7 +346,12 @@ export function ExperienceEditor({
       onChange(
         items.map((e, i) =>
           i === idx
-            ? { company: e.company, title: first.title, period: first.period }
+            ? {
+                company: e.company,
+                title: first.title,
+                period: first.period,
+                employmentType: first.employmentType || "",
+              }
             : e
         )
       );
@@ -291,7 +361,13 @@ export function ExperienceEditor({
           i === idx
             ? {
                 company: e.company,
-                roles: [{ title: e.title || "", period: e.period || "" }],
+                roles: [
+                  {
+                    title: e.title || "",
+                    period: e.period || "",
+                    employmentType: e.employmentType || "",
+                  },
+                ],
               }
             : e
         )
@@ -303,11 +379,11 @@ export function ExperienceEditor({
     <div>
       <SectionHeader
         title="Experience"
-        description="Manage single roles or grouped multi-role tenures at the same company."
+        description="Manage single roles or grouped multi-role tenures, including role type (Full-time, Contract, etc.)."
         count={items.length}
         addLabel="Add Experience"
         onAdd={() =>
-          onChange([{ title: "", company: "", period: "" }, ...items])
+          onChange([{ title: "", company: "", period: "", employmentType: "" }, ...items])
         }
       />
 
@@ -346,7 +422,7 @@ export function ExperienceEditor({
                 </div>
 
                 {!isGrouped ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <TextField
                       label="Title"
                       value={exp.title || ""}
@@ -362,13 +438,21 @@ export function ExperienceEditor({
                         onChange(items.map((e, i) => (i === idx ? { ...e, period: v } : e)))
                       }
                     />
+                    <EmploymentTypeField
+                      value={exp.employmentType || ""}
+                      onChange={(v) =>
+                        onChange(
+                          items.map((e, i) => (i === idx ? { ...e, employmentType: v } : e))
+                        )
+                      }
+                    />
                   </div>
                 ) : (
                   <div className="pl-3.5 border-l-2 border-border space-y-3 pt-1">
                     {(exp.roles || []).map((role, rIdx) => (
                       <div
                         key={rIdx}
-                        className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2 items-end"
+                        className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_150px_auto] gap-2 items-start"
                       >
                         <TextField
                           label={`Role ${rIdx + 1} Title`}
@@ -406,26 +490,45 @@ export function ExperienceEditor({
                             )
                           }
                         />
-                        <button
-                          type="button"
-                          onClick={() => {
-                            playTactileClick();
+                        <EmploymentTypeField
+                          value={role.employmentType || ""}
+                          onChange={(v) =>
                             onChange(
                               items.map((e, i) =>
                                 i === idx
                                   ? {
                                       ...e,
-                                      roles: (e.roles || []).filter((_, j) => j !== rIdx),
+                                      roles: (e.roles || []).map((r, j) =>
+                                        j === rIdx ? { ...r, employmentType: v } : r
+                                      ),
                                     }
                                   : e
                               )
-                            );
-                          }}
-                          className="p-2 min-h-[38px] rounded-lg border border-border/60 text-muted-foreground hover:text-red-500 hover:border-red-500/40 cursor-pointer"
-                          aria-label="Remove nested role"
-                        >
-                          <Trash2 size={14} />
-                        </button>
+                            )
+                          }
+                        />
+                        <div className="sm:pt-[22px]">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              playTactileClick();
+                              onChange(
+                                items.map((e, i) =>
+                                  i === idx
+                                    ? {
+                                        ...e,
+                                        roles: (e.roles || []).filter((_, j) => j !== rIdx),
+                                      }
+                                    : e
+                                )
+                              );
+                            }}
+                            className="p-2 min-h-[38px] rounded-lg border border-border/60 text-muted-foreground hover:text-red-500 hover:border-red-500/40 cursor-pointer"
+                            aria-label="Remove nested role"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
                       </div>
                     ))}
                     <button
@@ -437,7 +540,10 @@ export function ExperienceEditor({
                             i === idx
                               ? {
                                   ...e,
-                                  roles: [...(e.roles || []), { title: "", period: "" }],
+                                  roles: [
+                                    ...(e.roles || []),
+                                    { title: "", period: "", employmentType: "" },
+                                  ],
                                 }
                               : e
                           )

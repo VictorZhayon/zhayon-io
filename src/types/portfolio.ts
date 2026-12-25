@@ -10,12 +10,14 @@ export interface Project {
 export interface ExperienceRole {
   title: string;
   period: string;
+  employmentType?: string;
 }
 
 export interface Experience {
   company: string;
   title?: string;
   period?: string;
+  employmentType?: string;
   roles?: ExperienceRole[];
   tech?: string[];
 }

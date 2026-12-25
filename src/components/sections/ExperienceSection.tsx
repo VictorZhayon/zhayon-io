@@ -22,9 +22,16 @@ export function ExperienceSection() {
                       key={role.title}
                       className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 group"
                     >
-                      <h3 className="text-base font-medium text-foreground">
-                        {role.title}
-                      </h3>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-base font-medium text-foreground">
+                          {role.title}
+                        </h3>
+                        {role.employmentType && (
+                          <span className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-card/60 border border-border/60 text-muted-foreground leading-none">
+                            {role.employmentType}
+                          </span>
+                        )}
+                      </div>
                       <div className="font-mono text-xs text-muted-foreground whitespace-nowrap pt-0.5 sm:pt-0">
                         {role.period}
                       </div>
@@ -41,9 +48,16 @@ export function ExperienceSection() {
               className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 group"
             >
               <div>
-                <h3 className="text-base font-medium text-foreground">
-                  {exp.title}
-                </h3>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-base font-medium text-foreground">
+                    {exp.title}
+                  </h3>
+                  {exp.employmentType && (
+                    <span className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-card/60 border border-border/60 text-muted-foreground leading-none">
+                      {exp.employmentType}
+                    </span>
+                  )}
+                </div>
                 <div className="text-sm text-muted-foreground mt-0.5">
                   {exp.company}
                 </div>

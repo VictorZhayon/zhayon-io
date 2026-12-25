@@ -62,8 +62,15 @@ export function validatePortfolioContent(data: unknown): { valid: true } | { val
     if (!isPlainObject(exp) || !isString(exp.company)) {
       return { valid: false, error: `experiences[${i}] must have a string company.` };
     }
-    if (!isOptionalString(exp.title) || !isOptionalString(exp.period)) {
-      return { valid: false, error: `experiences[${i}] title and period must be strings if provided.` };
+    if (
+      !isOptionalString(exp.title) ||
+      !isOptionalString(exp.period) ||
+      !isOptionalString(exp.employmentType)
+    ) {
+      return {
+        valid: false,
+        error: `experiences[${i}] title, period, and employmentType must be strings if provided.`,
+      };
     }
     if (exp.roles !== undefined) {
       if (!Array.isArray(exp.roles)) {
@@ -71,8 +78,16 @@ export function validatePortfolioContent(data: unknown): { valid: true } | { val
       }
       for (let j = 0; j < exp.roles.length; j++) {
         const role = exp.roles[j];
-        if (!isPlainObject(role) || !isString(role.title) || !isString(role.period)) {
-          return { valid: false, error: `experiences[${i}].roles[${j}] requires string title and period.` };
+        if (
+          !isPlainObject(role) ||
+          !isString(role.title) ||
+          !isString(role.period) ||
+          !isOptionalString(role.employmentType)
+        ) {
+          return {
+            valid: false,
+            error: `experiences[${i}].roles[${j}] requires string title, period, and optional string employmentType.`,
+          };
         }
       }
     }
