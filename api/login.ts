@@ -5,8 +5,8 @@ import {
   createSessionCookie,
   recordFailedLogin,
   verifyPassword,
-} from "./_lib/auth";
-import { type ApiRequest, getClientIp, isSameOrigin, readJsonBody, sendJson } from "./_lib/http";
+} from "./_lib/auth.js";
+import { type ApiRequest, getClientIp, isSameOrigin, readJsonBody, sendJson } from "./_lib/http.js";
 
 export default async function handler(req: ApiRequest, res: ServerResponse): Promise<void> {
   if (req.method !== "POST") {

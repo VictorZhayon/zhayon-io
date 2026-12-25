@@ -1,6 +1,6 @@
 import type { ServerResponse } from "node:http";
-import { getAuthConfigStatus, isAuthenticated } from "./_lib/auth";
-import { type ApiRequest, sendJson } from "./_lib/http";
+import { getAuthConfigStatus, isAuthenticated } from "./_lib/auth.js";
+import { type ApiRequest, sendJson } from "./_lib/http.js";
 
 export default async function handler(req: ApiRequest, res: ServerResponse): Promise<void> {
   if (req.method !== "GET") {

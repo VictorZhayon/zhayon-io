@@ -1,12 +1,12 @@
 import type { ServerResponse } from "node:http";
-import { isAuthenticated } from "./_lib/auth";
+import { isAuthenticated } from "./_lib/auth.js";
 import {
   commitPortfolioToGithub,
   fetchPortfolioFromGithub,
   GithubConflictError,
-} from "./_lib/github";
-import { type ApiRequest, isSameOrigin, readJsonBody, sendJson } from "./_lib/http";
-import { validatePortfolioContent } from "./_lib/validate";
+} from "./_lib/github.js";
+import { type ApiRequest, isSameOrigin, readJsonBody, sendJson } from "./_lib/http.js";
+import { validatePortfolioContent } from "./_lib/validate.js";
 
 export default async function handler(req: ApiRequest, res: ServerResponse): Promise<void> {
   if (!isAuthenticated(req)) {

@@ -1,6 +1,6 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import type { IncomingMessage } from "node:http";
-import { isSecureRequest, parseCookies } from "./http";
+import { isSecureRequest, parseCookies } from "./http.js";
 
 const SESSION_COOKIE_NAME = "zhayon_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24; // 24 hours
